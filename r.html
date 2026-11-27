@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+    form {
+    background-color: green;
+}
+body {
+    background-color:green;
+    font-family: vazir;
+}
+.textname {
+    background-color: rgba(102, 102, 102, 0.559);
+    border-radius: 10px;
+}
+</style>
+
+<style>
+    .order-section {
+        direction: rtl;
+        max-width: 650px;
+        margin: 40px auto;
+        padding: 25px;
+        background: #f2f8f1;
+        border-radius: 15px;
+        font-family: Tahoma, sans-serif;
+    }
+    
+    .order-section h2 {
+        text-align: center;
+        color: #176b35;
+    }
+    
+    .order-section label {
+        display: block;
+        margin-top: 15px;
+    }
+    
+    .order-section input,
+    .order-section select,
+    .order-section textarea {
+        width: 100%;
+        padding: 12px;
+        margin-top: 6px;
+        border: 1px solid #ccc;
+        border-radius: 7px;
+        box-sizing: border-box;
+        font-family: inherit;
+    }
+    
+    .order-section button {
+        width: 100%;
+        margin-top: 20px;
+        padding: 14px;
+        background: #176b35;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-size: 16px;
+        cursor: pointer;
+    }
+    
+    .order-section button:hover {
+        background: #104b29;
+    }
+    </style>
+    
+    <section class="order-section" id="order">
+        <h2>🌴 ثبت سفارش محصولات</h2>
+    
+        <form id="orderForm">
+    
+            <label>نام و نام خانوادگی</label>
+            <input type="text" id="customerName" required>
+    
+            <label>شماره تماس</label>
+            <input type="tel" id="customerPhone" required>
+    
+            <label>انتخاب محصول</label>
+            <select id="product" required>
+                <option value="">انتخاب کنید</option>
+                <option value="خرمای خارک">خرمای خارک</option>
+                <option value="رطب">رطب</option>
+                <option value="پاجوش برحی">پاجوش برحی</option>
+            </select>
+    
+            <label>تعداد یا وزن سفارش</label>
+            <input type="text" id="quantity"
+            placeholder="مثلاً ۵ کیلوگرم" required>
+    
+            <label>آدرس تحویل</label>
+            <textarea id="address" required></textarea>
+    
+            <label>توضیحات سفارش</label>
+            <textarea id="description"></textarea>
+    
+            <button type="submit">ثبت و ارسال سفارش</button>
+    
+        </form>
+    </section>
+    
+    <script>
+    document.getElementById("orderForm")
+    .addEventListener("submit", function(e) {
+    
+        e.preventDefault();
+    
+        const name = document.getElementById("customerName").value;
+        const phone = document.getElementById("customerPhone").value;
+        const product = document.getElementById("product").value;
+        const quantity = document.getElementById("quantity").value;
+        const address = document.getElementById("address").value;
+        const description = document.getElementById("description").value;
+    
+        // شماره واتساپ فروشگاه را وارد کنید
+        const whatsapp = "989XXXXXXXXX";
+    
+        if (whatsapp.includes("X")) {
+            alert("شماره واتساپ فروشگاه را در کد وارد کنید.");
+            return;
+        }
+    
+        const order =
+            "🌴 سفارش جدید فروشگاه محمد کعبی\n\n" +
+            "نام مشتری: " + name + "\n" +
+            "شماره تماس: " + phone + "\n" +
+            "محصول: " + product + "\n" +
+            "تعداد یا وزن: " + quantity + "\n" +
+            "آدرس: " + address + "\n" +
+            "توضیحات: " + description;
+    
+        const url = "https://wa.me/" + whatsapp +
+        "?text=" + encodeURIComponent(order);
+    
+        window.open(url, "_blank");
+    });
+    </script>
+    
